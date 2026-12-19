@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+<rect width="640" height="360" fill="#0f1315"/>
+<rect x="0" y="0" width="640" height="6" fill="#3fc3bd"/>
+<path d="M120 100L320 70" stroke="#2f3a3f" stroke-width="3"/>
+<path d="M320 70L520 110" stroke="#2f3a3f" stroke-width="3"/>
+<path d="M120 100L200 250" stroke="#2f3a3f" stroke-width="3"/>
+<path d="M320 70L200 250" stroke="#2f3a3f" stroke-width="3"/>
+<path d="M320 70L440 260" stroke="#2f3a3f" stroke-width="3"/>
+<path d="M520 110L440 260" stroke="#2f3a3f" stroke-width="3"/>
+<path d="M200 250L440 260" stroke="#2f3a3f" stroke-width="3"/>
+<circle cx="120" cy="100" r="22" fill="#0f1315" stroke="#3fc3bd" stroke-width="4"/>
+<circle cx="320" cy="70" r="22" fill="#0f1315" stroke="#3fc3bd" stroke-width="4"/>
+<circle cx="520" cy="110" r="22" fill="#0f1315" stroke="#3fc3bd" stroke-width="4"/>
+<circle cx="200" cy="250" r="22" fill="#0f1315" stroke="#3fc3bd" stroke-width="4"/>
+<circle cx="440" cy="260" r="22" fill="#0f1315" stroke="#3fc3bd" stroke-width="4"/>
+<circle cx="220" cy="85" r="7" fill="#3fc3bd"/>
+</svg>

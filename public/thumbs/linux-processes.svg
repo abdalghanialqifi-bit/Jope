@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+<rect width="640" height="360" fill="#0f1315"/>
+<rect x="0" y="0" width="640" height="6" fill="#e2b441"/>
+<rect x="70" y="60" width="500" height="240" rx="12" fill="#0a0d0e" stroke="#2a3236" stroke-width="2"/>
+<circle cx="96" cy="84" r="6" fill="#3a444a"/><circle cx="118" cy="84" r="6" fill="#3a444a"/><circle cx="140" cy="84" r="6" fill="#3a444a"/>
+<text x="96" y="140" fill="#e2b441" font-family="monospace" font-size="24">$ ps aux</text>
+<text x="96" y="186" fill="#e2b441" font-family="monospace" font-size="24">$ top</text>
+<text x="96" y="232" fill="#e2b441" font-family="monospace" font-size="24">$ kill 1234</text>
+</svg>

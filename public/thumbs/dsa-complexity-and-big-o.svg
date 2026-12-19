@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+<rect width="640" height="360" fill="#0f1315"/>
+<rect x="0" y="0" width="640" height="6" fill="#a58bf0"/>
+<path d="M60 300H600M60 300V60" stroke="#2a3236" stroke-width="2" fill="none"/>
+<path d="M60 290C200 280 320 240 560 80" stroke="#a58bf0" stroke-width="4" fill="none"/>
+<path d="M60 290C240 288 400 270 560 200" stroke="#6f7c76" stroke-width="3" fill="none"/>
+<text x="470" y="70" fill="#a58bf0" font-family="monospace" font-size="26">O(n²)</text>
+<text x="480" y="190" fill="#9aa6a1" font-family="monospace" font-size="24">O(n)</text>
+</svg>
