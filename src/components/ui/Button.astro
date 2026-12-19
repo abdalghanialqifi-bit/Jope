@@ -1,0 +1,16 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'default' | 'primary' | 'accent';
+  size?: 'md' | 'sm';
+  arrow?: boolean;
+  class?: string;
+}
+const { href, variant = 'default', size = 'md', arrow = false, class: extra = '' } = Astro.props;
+const cls = ['btn', variant !== 'default' ? variant : '', size === 'sm' ? 'sm' : '', extra].filter(Boolean).join(' ');
+---
+{href ? (
+  <a class={cls} href={href}><slot />{arrow && <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>}</a>
+) : (
+  <button class={cls} type="button"><slot /></button>
+)}

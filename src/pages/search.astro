@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import SearchBox from '../components/global/SearchBox.astro';
+---
+<BaseLayout title="Search" description="Search Biochen topics, courses, lessons and articles.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Search' }]} />
+    <h1>Search</h1>
+  </div></div>
+  <section class="section"><div class="wrap"><SearchBox /></div></section>
+</BaseLayout>

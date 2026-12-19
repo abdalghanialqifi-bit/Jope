@@ -1,0 +1,14 @@
+---
+import type { AccentName } from '../../data/types';
+interface Props { title: string; description: string; accent: AccentName; href?: string; badge?: string }
+const { title, description, accent, href, badge } = Astro.props;
+const Tag = href ? 'a' : 'div';
+---
+<Tag class="card" data-accent={accent} href={href}>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <div class="meta">
+    {href ? <span class="badge live">Open lesson</span> : <span class="badge">Planned</span>}
+    {badge && <span class="badge">{badge}</span>}
+  </div>
+</Tag>

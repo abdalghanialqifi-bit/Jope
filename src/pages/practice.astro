@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import MembershipPlans from '../components/platform/MembershipPlans.astro';
+---
+<BaseLayout title="Practice Center" description="Biochen Practice Center: guided exercises for members.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Practice Center' }]} />
+    <h1>Practice Center</h1>
+    <p class="lead">A paid section for guided, hands-on exercises in the Biochen code workspace.</p>
+    <p><span class="badge" style="border-color:#b3262e;color:#e0646f">Paid</span></p>
+  </div></div>
+  <section class="section"><div class="wrap prose">
+    <h2>Status</h2>
+    <p class="notice">The Practice Center is not open yet. Memberships cannot be purchased today. You can try the code workspace in any lesson, for example <a href="/courses/python-programming/lessons/variables-and-types">Variables and Types</a>.</p>
+  </div></section>
+  <MembershipPlans title="Membership" text="Practical exercises are included in both memberships." />
+</BaseLayout>

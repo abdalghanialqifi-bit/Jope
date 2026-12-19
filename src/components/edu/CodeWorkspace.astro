@@ -1,0 +1,54 @@
+---
+import { Code } from 'astro:components';
+import type { WorkspaceProps } from '../../data/types';
+
+interface Props extends WorkspaceProps {}
+const { title = 'Code workspace', files, terminal = [], output, explanation, editable = false, runnerEndpoint = '' } = Astro.props;
+const runnerOn = Boolean(runnerEndpoint);
+const multi = files.length > 1;
+---
+<div class="ws" data-workspace data-runner={runnerEndpoint}>
+  <div class="ws-bar">
+    <span class="ws-title">{title}</span>
+    <div class="ws-tools">
+      {multi && (
+        <select data-file-select aria-label="Select file">
+          {files.map((f) => <option value={f.name}>{f.name} ({f.language})</option>)}
+        </select>
+      )}
+      {editable && <button class="btn" type="button" data-edit>Edit</button>}
+      <button class="btn" type="button" data-copy>Copy</button>
+      <button class="btn" type="button" data-reset>Reset</button>
+      <button class="btn" type="button" data-run disabled={!runnerOn} title={runnerOn ? 'Run code' : 'No code runner is connected'}>Run</button>
+    </div>
+  </div>
+  <div class={`ws-main ${multi ? '' : 'single'}`}>
+    {multi && (
+      <div class="ws-files" role="tablist" aria-label="Files">
+        {files.map((f, i) => <button type="button" role="tab" data-tab={f.name} aria-selected={i === 0 ? 'true' : 'false'}>{f.name}</button>)}
+      </div>
+    )}
+    <div class="ws-code">
+      {files.map((f, i) => (
+        <div class="ws-pane" data-pane={f.name} data-language={f.language} data-code={f.code} hidden={i !== 0}>
+          <Code code={f.code} lang={f.language} theme="github-dark" />
+          {editable && <textarea hidden spellcheck="false" aria-label={`Edit ${f.name}`}>{f.code}</textarea>}
+        </div>
+      ))}
+    </div>
+  </div>
+  {terminal.length > 0 && (
+    <div class="ws-term">
+      <span class="lbl">Terminal</span>
+      {terminal.map((c) => <div class="cmd">{c}</div>)}
+    </div>
+  )}
+  {output && (
+    <div class="ws-term">
+      <span class="lbl">{runnerOn ? 'Output' : 'Sample output (not executed)'}</span>
+      <pre data-output data-sample={output}>{output}</pre>
+    </div>
+  )}
+  {explanation && <div class="ws-expl">{explanation}</div>}
+  <div class="ws-status" data-status>{runnerOn ? 'Runner connected.' : 'Run is disabled: no secure code runner is connected. Editing is local to your browser.'}</div>
+</div>

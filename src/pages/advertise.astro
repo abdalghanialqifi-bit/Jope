@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import EnquiryForm from '../components/platform/EnquiryForm.astro';
+---
+<BaseLayout title="Advertise and Partner" description="Advertise with Biochen, become a partner, or promote your product.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Advertise' }]} />
+    <h1>Advertise With Us</h1>
+    <p class="lead">Reach people who are learning technology. Tell us what you have in mind.</p>
+  </div></div>
+  <section class="section"><div class="wrap">
+    <div class="grid">
+      <div class="card" id="sponsorship"><h3>Advertise With Us</h3><p>Sponsor relevant, clearly labelled placements.</p></div>
+      <div class="card" id="partner"><h3>Become a Partner</h3><p>Collaborate on educational content.</p></div>
+      <div class="card"><h3>Promote Your Product</h3><p>Tell us about a tool learners may find useful.</p></div>
+    </div>
+    <h2 style="margin-top:48px">Send an enquiry</h2>
+    <EnquiryForm />
+  </div></section>
+</BaseLayout>

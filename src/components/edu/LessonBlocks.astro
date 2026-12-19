@@ -1,0 +1,24 @@
+---
+import type { Block } from '../../data/types';
+import Callout from '../ui/Callout.astro';
+import Quiz from './Quiz.astro';
+import Assignment from './Assignment.astro';
+import CodeWorkspace from './CodeWorkspace.astro';
+interface Props { blocks: Block[] }
+const { blocks } = Astro.props;
+---
+<div class="prose">
+  {blocks.map((b) => {
+    if (b.type === 'h2') return <h2 id={b.id}>{b.text}</h2>;
+    if (b.type === 'p') return <p>{b.text}</p>;
+    if (b.type === 'list') return <ul>{b.items.map((i) => <li>{i}</li>)}</ul>;
+    if (b.type === 'callout') return <Callout tone={b.tone} title={b.title}>{b.text}</Callout>;
+    if (b.type === 'workspace') return <CodeWorkspace {...b.workspace} />;
+    if (b.type === 'quiz') return <Quiz title={b.title} questions={b.questions} />;
+    if (b.type === 'assignment') return <Assignment title={b.title} text={b.text} steps={b.steps} />;
+    if (b.type === 'resources') return (
+      <section class="box"><h3>{b.title ?? 'Resources'}</h3><ul>{b.items.map((i) => <li><a href={i.href} rel="noopener">{i.label}</a>{i.note ? ` — ${i.note}` : ''}</li>)}</ul></section>
+    );
+    return null;
+  })}
+</div>

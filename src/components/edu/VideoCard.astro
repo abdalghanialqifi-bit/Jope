@@ -1,0 +1,24 @@
+---
+import type { Video } from '../../data/types';
+import { topicTitle } from '../../utils/topics';
+interface Props { video: Video; index?: number }
+const { video, index } = Astro.props;
+const playable = Boolean(video.embedUrl);
+const href = `/videos/${video.slug}`;
+---
+<article class="video-card">
+  <a class="video-thumb" href={href} aria-label={playable ? `Open video: ${video.title}` : `${video.title} (not published yet)`}>
+    {video.thumbnail && <img src={video.thumbnail} alt={video.thumbnailAlt ?? video.title} loading="lazy" width="640" height="360" />}
+    {index && <span class="vnum" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
+    <span class={`play ${playable ? '' : 'off'}`} aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+    </span>
+    {video.duration && <span class="dur">{video.duration}</span>}
+  </a>
+  <div class="video-body">
+    <div class="vmeta"><span class="badge">{topicTitle(video.topic)}</span>{!playable && <span class="badge">Not published yet</span>}</div>
+    <h3><a href={href}>{video.title}</a></h3>
+    <p>{video.description}</p>
+    {video.lessonHref && <a class="vlink" href={video.lessonHref}>Go to lesson →</a>}
+  </div>
+</article>

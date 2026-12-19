@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import CourseCard from '../../components/edu/CourseCard.astro';
+import MembershipPlans from '../../components/platform/MembershipPlans.astro';
+import { courses } from '../../data/courses';
+---
+<BaseLayout title="Courses" description="Biochen courses in algorithms, Python, networking and Linux.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Courses' }]} />
+    <h1>Courses</h1>
+    <p class="lead">Each course shows whether lessons are available or still planned.</p>
+  </div></div>
+  <section class="section"><div class="wrap"><div class="grid four">{courses.map((c, i) => <CourseCard course={c} index={i + 1} />)}</div></div></section>
+  <MembershipPlans />
+</BaseLayout>

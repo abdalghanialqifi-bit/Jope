@@ -1,0 +1,29 @@
+---
+import { nav } from '../../data/site';
+interface Props { current?: string }
+const { current = '/' } = Astro.props;
+const isCurrent = (href: string) => (href === '/' ? current === '/' : current === href || current.startsWith(href + '/'));
+const links = [...nav, { label: 'Search', href: '/search' }];
+---
+<header class="gnav-wrap">
+  <div class="gnav">
+    <a class="gn-brand" href="/" aria-label="Biochen home">
+      <img class="gn-icon" src="/logo-icon.png" alt="" aria-hidden="true" width="241" height="273" />
+      <img class="gn-word" src="/logo-word.png" alt="Biochen" width="429" height="87" />
+    </a>
+    <nav class="gn-links" id="site-nav" aria-label="Main">
+      {links.map((n) => <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>{n.label}</a>)}
+      <div class="gn-auth-m">
+        <a class="gn-in" href="/signin">Sign In</a>
+        <a class="gn-up" href="/signup">Sign Up</a>
+      </div>
+    </nav>
+    <div class="gn-right">
+      <a class="gn-in gn-d" href="/signin">Sign In</a>
+      <a class="gn-up gn-d" href="/signup">Sign Up</a>
+      <button class="circ menu-btn" type="button" data-menu-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

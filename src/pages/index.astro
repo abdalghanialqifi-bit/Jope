@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InfoSection from '../components/edu/InfoSection.astro';
+import SubjectTiles from '../components/edu/SubjectTiles.astro';
+import PromoTiles from '../components/edu/PromoTiles.astro';
+import FaqPanel from '../components/edu/FaqPanel.astro';
+import { topicBySlug, homeTiles } from '../data/topics';
+
+const tiles = homeTiles.map((s) => topicBySlug(s)!).filter(Boolean);
+---
+<BaseLayout>
+  <section class="vhead">
+    <p class="vkicker">TOPICS</p>
+    <h1>Everything you need to learn</h1>
+    <p class="vsub">Computer science tutorials, one focused section at a time.</p>
+  </section>
+
+  <div class="wrap">
+    <InfoSection />
+    <SubjectTiles topics={tiles} />
+    <PromoTiles />
+    <FaqPanel />
+  </div>
+</BaseLayout>

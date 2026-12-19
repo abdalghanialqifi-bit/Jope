@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Privacy" description="Biochen privacy information (draft).">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Privacy' }]} />
+    <h1>Privacy</h1>
+    <p class="notice">Draft placeholder. Have this reviewed and completed before launch.</p>
+  </div></div>
+  <section class="section"><div class="wrap prose">
+    <h2>Stored in your browser</h2>
+    <p>The site stores your theme and language choice in your browser (localStorage) and, for translation, a cookie. This is not sent to Biochen.</p>
+    <h2>Translation</h2>
+    <p>When you pick a language other than English, your browser loads Google's Website Translator, which is governed by Google's own policies.</p>
+    <h2>Forms</h2>
+    <p>Forms send data only once a service endpoint has been configured. Contact: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>
+  </div></section>
+</BaseLayout>

@@ -1,0 +1,25 @@
+---
+import type { Topic } from '../../data/types';
+import Button from '../ui/Button.astro';
+import TopicCard from './TopicCard.astro';
+interface Props { topic: Topic; limit?: number }
+const { topic, limit = 6 } = Astro.props;
+const items = topic.subtopics.slice(0, limit);
+---
+<section class="topic-sec" data-accent={topic.accent} aria-labelledby={`t-${topic.slug}`}>
+  <div class="wrap">
+    <div class="topic-head">
+      <div>
+        <div class="topic-title">
+          <span class="mono" aria-hidden="true">{topic.monogram}</span>
+          <h3 id={`t-${topic.slug}`}>{topic.title}</h3>
+        </div>
+        <p style="margin:.6rem 0 0;color:var(--text-2);max-width:60ch">{topic.description}</p>
+      </div>
+      <Button href={`/topics/${topic.slug}`} arrow>View topic</Button>
+    </div>
+    <div class="grid">
+      {items.map((s) => <TopicCard title={s.title} description={s.description} accent={topic.accent} href={s.href} />)}
+    </div>
+  </div>
+</section>

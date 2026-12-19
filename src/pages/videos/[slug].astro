@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import { videos } from '../../data/videos';
+import { topicTitle } from '../../utils/topics';
+
+export function getStaticPaths() {
+  return videos.map((video) => ({ params: { slug: video.slug }, props: { video } }));
+}
+const { video } = Astro.props;
+---
+<BaseLayout title={video.title} description={video.description}>
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Videos', href: '/videos' }, { label: video.title }]} />
+    <h1>{video.title}</h1>
+    <p class="lead">{video.description}</p>
+    <p><span class="badge">{topicTitle(video.topic)}</span> {video.duration && <span class="badge">{video.duration}</span>}</p>
+  </div></div>
+  <section class="section"><div class="wrap" style="max-width:900px">
+    <div class="video-thumb" style="border-radius:var(--radius);overflow:hidden">
+      {video.embedUrl
+        ? <iframe class="video-frame" src={video.embedUrl} title={video.title} loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        : <>{video.thumbnail && <img src={video.thumbnail} alt={video.thumbnailAlt ?? video.title} width="640" height="360" />}<span class="video-off">Video not published yet.</span></>}
+    </div>
+    {video.lessonHref && <p style="margin-top:1rem"><a href={video.lessonHref}>Go to the lesson →</a></p>}
+  </div></section>
+</BaseLayout>

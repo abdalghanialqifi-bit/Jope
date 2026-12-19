@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+---
+<BaseLayout title="About" description="About Biochen, a technology education platform.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About' }]} />
+    <h1>About Biochen</h1>
+    <p class="lead">A calm, structured place to understand technology and practise real skills.</p>
+  </div></div>
+  <section class="section"><div class="wrap prose">
+    <h2>What we do</h2>
+    <p>Biochen organises technology education into topics, courses, articles and hands-on practice. Content is explained from first principles and kept free of hype.</p>
+    <h2>How we work</h2>
+    <ul>
+      <li>We say clearly what is available and what is planned.</li>
+      <li>We do not publish invented statistics, reviews or endorsements.</li>
+      <li>Certificates are Certificates of Completion, not accredited qualifications.</li>
+    </ul>
+  </div></section>
+</BaseLayout>

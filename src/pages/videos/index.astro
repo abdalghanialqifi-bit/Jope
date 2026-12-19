@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import VideoSectionCard from '../../components/edu/VideoSectionCard.astro';
+import { videos, videoSections } from '../../data/videos';
+import { topicBySlug } from '../../data/topics';
+const sections = videoSections.map((s) => ({ ...s, topic: topicBySlug(s.topic)!, count: videos.filter((v) => v.topic === s.topic).length })).filter((s) => s.topic);
+---
+<BaseLayout title="Videos" description="Video lessons from Biochen.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Videos' }]} />
+    <h1>Videos</h1>
+    <p class="lead">Choose a section to see its video lessons.</p>
+  </div></div>
+  <section class="section"><div class="wrap"><div class="grid">{sections.map((s) => <VideoSectionCard topic={s.topic} cover={s.cover} alt={s.alt} count={s.count} />)}</div></div></section>
+</BaseLayout>

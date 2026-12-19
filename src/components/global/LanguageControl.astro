@@ -1,0 +1,12 @@
+---
+import { languages } from '../../data/site';
+---
+<div class="lang-wrap">
+  <button class="circ" type="button" data-lang-toggle aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Change language" title="Language">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h8M9 5v3M7 8c0 3 3 6 6 7M11 8c0 3-3 6-6 7"/><path d="m12 20 4.5-10 4.5 10M13.5 17h6"/></svg>
+  </button>
+  <div class="lang-menu" id="lang-menu" role="menu" hidden>
+    {languages.map((l) => <button type="button" role="menuitemradio" data-lang={l.code} aria-checked={l.code === 'en' ? 'true' : 'false'}><span>{l.native}</span></button>)}
+    <div class="lang-note">Machine translation by Google. English is the original.</div>
+  </div>
+</div>

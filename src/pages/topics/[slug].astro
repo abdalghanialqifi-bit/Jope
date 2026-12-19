@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import TopicCard from '../../components/edu/TopicCard.astro';
+import CourseCard from '../../components/edu/CourseCard.astro';
+import VideoCard from '../../components/edu/VideoCard.astro';
+import { topics } from '../../data/topics';
+import { courses } from '../../data/courses';
+import { videos } from '../../data/videos';
+
+export function getStaticPaths() {
+  return topics.filter((t) => !t.href).map((topic) => ({ params: { slug: topic.slug }, props: { topic } }));
+}
+const { topic } = Astro.props;
+const related = courses.filter((c) => c.topic === topic.slug);
+const vids = videos.filter((v) => v.topic === topic.slug);
+---
+<BaseLayout title={topic.title} description={topic.description}>
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Topics', href: '/topics' }, { label: topic.title }]} />
+    <h1>{topic.title}</h1>
+    <p class="lead">{topic.description}</p>
+  </div></div>
+  <section class="section">
+    <div class="wrap">
+      <h2>Subtopics</h2>
+      {topic.subtopics.length > 0
+        ? <div class="grid">{topic.subtopics.map((s) => <TopicCard title={s.title} description={s.description} accent={topic.accent} href={s.href} />)}</div>
+        : <p class="notice">Tutorials for this section are being prepared. They will open here directly.</p>}
+    </div>
+  </section>
+  {related.length > 0 && (
+    <section class="section soft"><div class="wrap">
+      <h2>Courses</h2>
+      <div class="grid">{related.map((c) => <CourseCard course={c} />)}</div>
+    </div></section>
+  )}
+  {vids.length > 0 && (
+    <section class="section"><div class="wrap">
+      <h2>Videos</h2>
+      <div class="grid">{vids.map((v) => <VideoCard video={v} />)}</div>
+    </div></section>
+  )}
+</BaseLayout>

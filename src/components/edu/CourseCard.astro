@@ -1,0 +1,23 @@
+---
+import type { Course } from '../../data/types';
+import { accentOf, topicTitle } from '../../utils/topics';
+import Button from '../ui/Button.astro';
+interface Props { course: Course; index?: number }
+const { course, index } = Astro.props;
+---
+<article class="course-card" style={`--a: var(--c-${accentOf(course.topic)})`}>
+  {course.image && <img class="course-img" src={course.image} alt={course.imageAlt ?? course.title} loading="lazy" />}
+  <div class="course-body">
+    <div class="course-top"><span class="badge">{topicTitle(course.topic)}</span>{index && <span class="cnum" aria-hidden="true">{String(index).padStart(2, '0')}</span>}</div>
+    <h3><a href={`/courses/${course.slug}`}>{course.title}</a></h3>
+    <p>{course.description}</p>
+    <dl class="facts">
+      {course.level && <div><dt>Level</dt><dd>{course.level}</dd></div>}
+      {course.access && <div><dt>Access</dt><dd>{course.access}</dd></div>}
+      <div><dt>Status</dt><dd>{course.status === 'available' ? 'Lessons available' : 'Coming soon'}</dd></div>
+    </dl>
+  </div>
+  <div class="course-foot">
+    <Button href={`/courses/${course.slug}`} variant="primary" size="sm" arrow>Course features</Button>
+  </div>
+</article>

@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/ui/Breadcrumbs.astro';
+import SubjectTiles from '../../components/edu/SubjectTiles.astro';
+import { homeTiles, topicBySlug } from '../../data/topics';
+const tiles = homeTiles.map((s) => topicBySlug(s)!).filter(Boolean);
+---
+<BaseLayout title="Topics" description="All Biochen specializations.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Topics' }]} />
+    <h1>Topics</h1>
+    <p class="lead">Choose a specialization. Each one opens its own page.</p>
+  </div></div>
+  <section class="section"><div class="wrap"><SubjectTiles topics={tiles} /></div></section>
+</BaseLayout>

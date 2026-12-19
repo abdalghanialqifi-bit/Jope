@@ -1,0 +1,38 @@
+---
+import { site, footerColumns } from '../../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="gfoot-wrap">
+  <div class="gfoot">
+    <div class="gf-top">
+      <div class="gf-brand">
+        <a class="gn-brand" href="/" aria-label="Biochen home">
+          <img class="gn-icon" src="/logo-icon.png" alt="" aria-hidden="true" width="241" height="273" />
+          <img class="gn-word" src="/logo-word.png" alt="Biochen" width="429" height="87" />
+        </a>
+        <p class="gf-blurb">{site.footerBlurb}</p>
+        <div id="newsletter">
+          <h4 class="gf-news">Stay Updated With Biochen</h4>
+          <form class="gf-form" data-form data-endpoint={site.endpoints.newsletter} novalidate>
+            <label class="sr-only" for="nl-email">Email address</label>
+            <input id="nl-email" type="email" name="email" placeholder="Your email" required autocomplete="email" />
+            <button type="submit">Subscribe</button>
+            <p class="form-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+      <div class="gf-cols">
+        {footerColumns.map((col) => (
+          <div>
+            <h4>{col.title}</h4>
+            <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="gf-bottom">
+      <span>© {year} {site.name}. All rights reserved.</span>
+      <span><a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a></span>
+    </div>
+  </div>
+</footer>

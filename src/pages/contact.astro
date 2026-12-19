@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Contact" description="Contact Biochen.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+    <h1>Contact</h1>
+    <p class="lead">Questions, corrections or ideas are welcome.</p>
+  </div></div>
+  <section class="section"><div class="wrap">
+    <form class="form" data-form data-endpoint={site.endpoints.contact} novalidate>
+      <div class="field"><label for="c-name">Name</label><input id="c-name" name="name" required autocomplete="name" /></div>
+      <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" name="email" required autocomplete="email" /></div>
+      <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" name="message" required></textarea></div>
+      <div><button class="btn primary" type="submit">Send message</button></div>
+      <p class="form-msg" role="status" aria-live="polite"></p>
+      {!site.endpoints.contact && <p class="notice">This form is not connected yet. Please email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
+    </form>
+  </div></section>
+</BaseLayout>

@@ -1,0 +1,47 @@
+---
+import { infoPanels } from '../../data/info';
+import { svgIcon } from '../../data/icons';
+const ext = '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+---
+<section class="info" data-info aria-label="About Biochen and the subscription center">
+  <div class="icards" role="list">
+    {infoPanels.map((p) => (
+      <button type="button" class="icard" role="listitem" data-info-open={p.id} aria-expanded="false" aria-controls={`panel-${p.id}`}>
+        <span class="ic-ico" set:html={svgIcon(p.id, 18)} />
+        <strong>{p.card.title}</strong>
+        <small>{p.card.sub}</small>
+      </button>
+    ))}
+  </div>
+  <div class="ipanels" id="about-us">
+    {infoPanels.map((p) => (
+      <div class="ipanel" id={`panel-${p.id}`} data-info-panel={p.id} hidden>
+        <div class="ip-head">
+          <p class="ip-kicker">{p.head.kicker}</p>
+          <h2>{p.head.title}</h2>
+          <p>{p.head.sub}</p>
+        </div>
+        <div class="ip-grid">
+          {p.sides.map((s) => (
+            <div class="ip-col">
+              <p class="ip-label">{s.label}</p>
+              <article class="ip-card">
+                <div class="ip-top">
+                  <span class="ip-small">{s.kicker}</span>
+                  <span class={`ip-chip ${s.chip.tone}`}>{s.chip.text}</span>
+                </div>
+                <h3>{s.title}</h3>
+                <p class="ip-sub">{s.sub}</p>
+                <a class="ip-btn" href={s.button.href}>{s.button.label} <span aria-hidden="true" set:html={ext} /></a>
+                <p class="ip-notice">{s.notice}</p>
+                <div class="ip-box"><span class="ip-small">{s.infoLabel}</span><p>{s.info}</p></div>
+                <details class="ip-more"><summary>{s.disclosure.summary}</summary><p>{s.disclosure.body}</p></details>
+              </article>
+            </div>
+          ))}
+        </div>
+        <p class="ip-caption">{p.caption}</p>
+      </div>
+    ))}
+  </div>
+</section>

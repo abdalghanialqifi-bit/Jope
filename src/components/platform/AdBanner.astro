@@ -1,0 +1,9 @@
+---
+import Button from '../ui/Button.astro';
+interface Props { title?: string; cta?: string; href?: string }
+const { title = 'Interested in advertising with Biochen?', cta = 'Advertise With Us', href = '/advertise' } = Astro.props;
+---
+<aside class="ad-banner" aria-label="Advertising">
+  <p>{title}</p>
+  <Button href={href} variant="primary" arrow>{cta}</Button>
+</aside>

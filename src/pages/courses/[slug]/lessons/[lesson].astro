@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../../components/ui/Breadcrumbs.astro';
+import LessonBlocks from '../../../../components/edu/LessonBlocks.astro';
+import { lessons, lessonsFor } from '../../../../data/lessons';
+import { courseBySlug } from '../../../../data/courses';
+
+export function getStaticPaths() {
+  return lessons.map((lesson) => ({ params: { slug: lesson.course, lesson: lesson.slug }, props: { lesson } }));
+}
+const { lesson } = Astro.props;
+const course = courseBySlug(lesson.course)!;
+const siblings = lessonsFor(lesson.course);
+const toc = lesson.blocks.filter((b) => b.type === 'h2') as { type: 'h2'; id: string; text: string }[];
+---
+<BaseLayout title={lesson.title} description={lesson.summary}>
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Courses', href: '/courses' }, { label: course.title, href: `/courses/${course.slug}` }, { label: lesson.title }]} />
+    <h1>{lesson.title}</h1>
+    <p class="lead">{lesson.summary}</p>
+  </div></div>
+  <div class="wrap lesson-grid">
+    <aside class="side" aria-label="Lesson navigation">
+      <h4>On this page</h4>
+      <ul>{toc.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ul>
+      <h4>Lessons</h4>
+      <ul>{siblings.map((s) => <li><a href={`/courses/${course.slug}/lessons/${s.slug}`} aria-current={s.slug === lesson.slug ? 'page' : undefined}>{s.title}</a></li>)}</ul>
+    </aside>
+    <LessonBlocks blocks={lesson.blocks} />
+  </div>
+</BaseLayout>

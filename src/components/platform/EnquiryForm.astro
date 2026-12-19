@@ -1,0 +1,16 @@
+---
+import { site } from '../../data/site';
+interface Props { kinds?: string[]; endpoint?: string }
+const { kinds = ['Advertise with Biochen', 'Become a Partner', 'Promote Your Product'], endpoint = site.endpoints.enquiry } = Astro.props;
+---
+<form class="form" data-form data-endpoint={endpoint} novalidate>
+  <div class="field"><label for="q-kind">Enquiry type</label>
+    <select id="q-kind" name="kind">{kinds.map((k) => <option>{k}</option>)}</select></div>
+  <div class="field"><label for="q-name">Name</label><input id="q-name" name="name" required autocomplete="name" /></div>
+  <div class="field"><label for="q-org">Company or organisation</label><input id="q-org" name="organisation" autocomplete="organization" /></div>
+  <div class="field"><label for="q-email">Email</label><input id="q-email" type="email" name="email" required autocomplete="email" /></div>
+  <div class="field"><label for="q-msg">Message</label><textarea id="q-msg" name="message" required></textarea></div>
+  <div><button class="btn primary" type="submit">Send enquiry</button></div>
+  <p class="form-msg" role="status" aria-live="polite" style="color:var(--text-2)"></p>
+  {!endpoint && <p class="notice">This form is not connected to a service yet. Until it is, please email <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</p>}
+</form>

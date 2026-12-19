@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import PricingCard from '../components/edu/PricingCard.astro';
+import FAQ from '../components/edu/FAQ.astro';
+import { plans, memberBenefits } from '../data/plans';
+import { faq } from '../data/faq';
+import { site } from '../data/site';
+---
+<BaseLayout title="Pricing" description="Biochen plans: Full Learning with a Certificate of Completion, or Learning Access without one.">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Pricing' }]} />
+    <h1>Pricing</h1>
+    <p class="lead">Two plans. One includes a Certificate of Completion; the other does not.</p>
+  </div></div>
+  <section class="section"><div class="wrap">
+    {!site.checkoutEnabled && <p class="notice" style="margin-bottom:24px">Checkout is not available yet. These are the planned plans; nothing can be purchased today.</p>}
+    <div class="plans" id="plans">{plans.map((p) => <PricingCard plan={p} />)}</div>
+  </div></section>
+  {memberBenefits.length > 0 && (
+    <section class="section soft"><div class="wrap">
+      <h2>Member benefits</h2>
+      <div class="grid">{memberBenefits.map((b) => <div class="card"><h3>{b.title}</h3><p>{b.text}</p></div>)}</div>
+    </div></section>
+  )}
+  <section class="section"><div class="wrap"><h2>Questions</h2><FAQ items={faq} /></div></section>
+</BaseLayout>

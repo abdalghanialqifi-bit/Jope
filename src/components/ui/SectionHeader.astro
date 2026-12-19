@@ -1,0 +1,14 @@
+---
+import Button from './Button.astro';
+interface Props { eyebrow?: string; title: string; text?: string; href?: string; cta?: string; level?: 'h1' | 'h2' }
+const { eyebrow, title, text, href, cta, level = 'h2' } = Astro.props;
+const Tag = level;
+---
+<div class="sec-head">
+  <div>
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <Tag>{title}</Tag>
+    {text && <p>{text}</p>}
+  </div>
+  {href && cta && <Button href={href} arrow>{cta}</Button>}
+</div>

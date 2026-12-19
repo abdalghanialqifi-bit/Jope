@@ -1,0 +1,17 @@
+---
+import type { QuizQuestion } from '../../data/types';
+interface Props { title?: string; questions: QuizQuestion[] }
+const { title = 'Quick check', questions } = Astro.props;
+---
+<section class="box" aria-label={title}>
+  <h3>{title}</h3>
+  {questions.map((q) => (
+    <div class="quiz-q" data-answer={q.answer}>
+      <p><strong>{q.question}</strong></p>
+      <div class="opts">
+        {q.options.map((o) => <button type="button" class="opt">{o}</button>)}
+      </div>
+      <p class="why" hidden>{q.explanation}</p>
+    </div>
+  ))}
+</section>

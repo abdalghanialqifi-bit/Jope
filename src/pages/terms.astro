@@ -1,0 +1,19 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+---
+<BaseLayout title="Terms" description="Biochen terms of use (draft).">
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Terms' }]} />
+    <h1>Terms</h1>
+    <p class="notice">Draft placeholder. Have this reviewed and completed before launch.</p>
+  </div></div>
+  <section class="section"><div class="wrap prose">
+    <h2>Use of content</h2>
+    <p>Content is provided for learning. It is provided as is, without warranty.</p>
+    <h2>Certificates</h2>
+    <p>A Certificate of Completion confirms completion of a Biochen course. It is not an accredited or official qualification.</p>
+    <h2>Paid plans</h2>
+    <p>Paid plans are not yet available. Terms for purchases will be added when checkout exists.</p>
+  </div></section>
+</BaseLayout>

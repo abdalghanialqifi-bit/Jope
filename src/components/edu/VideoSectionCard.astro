@@ -1,0 +1,13 @@
+---
+import type { Topic } from '../../data/types';
+interface Props { topic: Topic; cover: string; alt: string; count: number }
+const { topic, cover, alt, count } = Astro.props;
+---
+<a class="vs-card" data-accent={topic.accent} href={`/videos/subject/${topic.slug}`}>
+  <img class="vs-img" src={cover} alt={alt} loading="lazy" width="640" height="360" />
+  <span class="vs-body">
+    <span class="vs-title">{topic.title}</span>
+    <span class="vs-meta">{count > 0 ? `${count} planned video lessons` : 'Videos coming soon'}</span>
+    <span class="vs-go">Watch videos <span aria-hidden="true">→</span></span>
+  </span>
+</a>

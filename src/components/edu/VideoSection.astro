@@ -1,0 +1,18 @@
+---
+import type { Topic, Video } from '../../data/types';
+import Button from '../ui/Button.astro';
+import VideoCard from './VideoCard.astro';
+interface Props { topic: Topic; videos: Video[] }
+const { topic, videos } = Astro.props;
+---
+<section class="vsec topic-sec" data-accent={topic.accent} aria-labelledby={`v-${topic.slug}`}>
+  <div class="wrap">
+    <div class="vsec-head">
+      <h2 id={`v-${topic.slug}`}><span class="dot" aria-hidden="true"></span>{topic.title}</h2>
+      <Button href={`/topics/${topic.slug}`} size="sm" arrow>View all</Button>
+    </div>
+    {videos.length > 0
+      ? <div class="grid">{videos.map((v, i) => <VideoCard video={v} index={i + 1} />)}</div>
+      : <p class="notice">Videos for this subject are coming soon.</p>}
+  </div>
+</section>

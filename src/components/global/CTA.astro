@@ -1,0 +1,15 @@
+---
+import Button from '../ui/Button.astro';
+interface Props { title: string; text?: string; primary: { label: string; href: string }; secondary?: { label: string; href: string } }
+const { title, text, primary, secondary } = Astro.props;
+---
+<section class="section dark cta">
+  <div class="wrap">
+    <h2>{title}</h2>
+    {text && <p style="max-width:52ch;margin:1rem auto 0">{text}</p>}
+    <div class="actions">
+      <Button href={primary.href} variant="primary" arrow>{primary.label}</Button>
+      {secondary && <Button href={secondary.href}>{secondary.label}</Button>}
+    </div>
+  </div>
+</section>

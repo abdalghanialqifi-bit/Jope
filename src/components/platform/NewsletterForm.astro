@@ -1,0 +1,15 @@
+---
+import { site } from '../../data/site';
+interface Props { headline?: string; description?: string }
+const { headline = 'Stay Updated With Biochen', description = 'Subscribe to receive new courses, educational resources, and important updates.' } = Astro.props;
+---
+<div id="newsletter">
+  <h4>{headline}</h4>
+  <p class="news-desc">{description}</p>
+  <form class="news-form" data-form data-endpoint={site.endpoints.newsletter} novalidate>
+    <label class="sr-only" for="nl-email">Email address</label>
+    <input id="nl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email" />
+    <button class="btn" type="submit">Subscribe</button>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+</div>

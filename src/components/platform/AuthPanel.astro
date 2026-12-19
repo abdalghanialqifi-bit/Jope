@@ -1,0 +1,23 @@
+---
+import { site } from '../../data/site';
+interface Props { mode: 'signin' | 'signup' }
+const { mode } = Astro.props;
+const signIn = mode === 'signin';
+const endpoint = signIn ? site.auth.signInEndpoint : site.auth.signUpEndpoint;
+const live = site.auth.enabled && Boolean(endpoint);
+---
+{live ? (
+  <form class="form" data-form data-endpoint={endpoint} novalidate>
+    {!signIn && <div class="field"><label for="a-name">Name</label><input id="a-name" name="name" required autocomplete="name" /></div>}
+    <div class="field"><label for="a-email">Email</label><input id="a-email" type="email" name="email" required autocomplete="email" /></div>
+    <div class="field"><label for="a-pass">Password</label><input id="a-pass" type="password" name="password" required autocomplete={signIn ? 'current-password' : 'new-password'} /></div>
+    <div><button class="btn primary" type="submit">{signIn ? 'Sign In' : 'Create account'}</button></div>
+    <p class="form-msg" role="status" aria-live="polite"></p>
+  </form>
+) : (
+  <div class="box" style="max-width:560px">
+    <h3>Accounts are not open yet</h3>
+    <p>Biochen does not have member accounts yet, so there is nothing to {signIn ? 'sign in to' : 'sign up for'} today. All lessons and videos listed on the site are public.</p>
+    <p style="margin-bottom:0">Subscribe to the newsletter at the bottom of any page to hear when accounts and memberships open.</p>
+  </div>
+)}

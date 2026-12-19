@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import Callout from '../components/ui/Callout.astro';
+import TopicCard from '../components/edu/TopicCard.astro';
+import CodeWorkspace from '../components/edu/CodeWorkspace.astro';
+import Quiz from '../components/edu/Quiz.astro';
+import AdBanner from '../components/platform/AdBanner.astro';
+import VideoCard from '../components/edu/VideoCard.astro';
+import CourseCard from '../components/edu/CourseCard.astro';
+import { videos } from '../data/videos';
+import { courses } from '../data/courses';
+import { plans } from '../data/plans';
+import PricingCard from '../components/edu/PricingCard.astro';
+const tokens = ['--bg', '--bg-soft', '--text', '--text-2', '--border', '--accent', '--dark', '--c-violet', '--c-blue', '--c-teal', '--c-amber', '--c-green'];
+---
+<BaseLayout title="Design system" description="Biochen design tokens and components." noindex>
+  <div class="page-head"><div class="wrap"><h1>Design system</h1><p class="lead">Internal reference. Not linked from the site.</p></div></div>
+  <section class="section"><div class="wrap">
+    <h2>Colour tokens</h2>
+    <div class="swatches">{tokens.map((t) => <div class="sw"><i style={`background:var(${t})`}></i><span>{t}</span></div>)}</div>
+    <h2 style="margin-top:40px">Buttons</h2>
+    <div class="actions"><Button variant="primary">Primary</Button><Button>Default</Button><Button variant="accent">Accent</Button><Button href="/" arrow>With arrow</Button></div>
+    <h2 style="margin-top:40px">Cards</h2>
+    <div class="grid"><TopicCard title="With link" description="Description text." accent="violet" href="/topics" /><TopicCard title="Planned" description="No link yet." accent="teal" /></div>
+    <h2 style="margin-top:40px">Callout</h2>
+    <Callout tone="info" title="Note">Callouts highlight one idea.</Callout>
+    <h2 style="margin-top:40px">Video card</h2>
+    <div class="grid"><VideoCard video={videos[0]} /></div>
+    <h2 style="margin-top:40px">Course card</h2>
+    <div class="grid four"><CourseCard course={courses[0]} /></div>
+    <h2 style="margin-top:40px">Advertising banner</h2>
+    <AdBanner />
+    <h2 style="margin-top:40px">Pricing</h2>
+    <div class="plans">{plans.map((p) => <PricingCard plan={p} />)}</div>
+    <h2 style="margin-top:40px">Code workspace</h2>
+    <CodeWorkspace title="Example" editable files={[{ name: 'a.py', language: 'python', code: 'print("hi")\n' }, { name: 'b.js', language: 'javascript', code: 'console.log("hi");\n' }]} terminal={['python a.py']} output="hi" />
+    <h2 style="margin-top:40px">Quiz</h2>
+    <Quiz questions={[{ question: '2 + 2?', options: ['3', '4'], answer: 1, explanation: 'Basic arithmetic.' }]} />
+  </div></section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/ui/Breadcrumbs.astro';
+import AuthPanel from '../components/platform/AuthPanel.astro';
+---
+<BaseLayout title="Sign In" description="Sign In to Biochen." noindex>
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Sign In' }]} />
+    <h1>Sign In</h1>
+  </div></div>
+  <section class="section"><div class="wrap"><AuthPanel mode="signin" /></div></section>
+</BaseLayout>

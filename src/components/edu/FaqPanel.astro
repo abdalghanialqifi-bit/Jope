@@ -1,0 +1,14 @@
+---
+import { homeFaq } from '../../data/faq';
+---
+<section class="faqp" id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title" class="sr-only">Frequently Asked Questions</h2>
+  <div class="faqp-list">
+    {homeFaq.map((f) => (
+      <details class="faqp-item">
+        <summary><span>{f.q}</span><span class="faqp-plus" aria-hidden="true"></span></summary>
+        <p>{f.a}</p>
+      </details>
+    ))}
+  </div>
+</section>

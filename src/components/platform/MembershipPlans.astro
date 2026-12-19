@@ -1,0 +1,14 @@
+---
+import PricingCard from '../edu/PricingCard.astro';
+import { plans } from '../../data/plans';
+import { site } from '../../data/site';
+interface Props { title?: string; text?: string }
+const { title = 'Membership', text = 'Two memberships. The difference is certificates.' } = Astro.props;
+---
+<section class="section soft" id="membership">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>{title}</h2><p>{text}</p></div></div>
+    {!site.checkoutEnabled && <p class="notice" style="margin-bottom:24px">Checkout is not available yet. These are the planned memberships; nothing can be purchased today.</p>}
+    <div class="plans">{plans.map((p) => <PricingCard plan={p} />)}</div>
+  </div>
+</section>

@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import VideoCard from '../../../components/edu/VideoCard.astro';
+import { videos, videoSections } from '../../../data/videos';
+import { topicBySlug } from '../../../data/topics';
+
+export function getStaticPaths() {
+  return videoSections.map((s) => ({ params: { topic: s.topic }, props: { topic: topicBySlug(s.topic)! } }));
+}
+const { topic } = Astro.props;
+const list = videos.filter((v) => v.topic === topic.slug);
+---
+<BaseLayout title={`${topic.title} videos`} description={`Video lessons: ${topic.title}.`}>
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Videos', href: '/videos' }, { label: topic.title }]} />
+    <h1>{topic.title}</h1>
+    <p class="lead">Video lessons for this section.</p>
+  </div></div>
+  <section class="section"><div class="wrap">
+    {list.length > 0
+      ? <div class="grid">{list.map((v, i) => <VideoCard video={v} index={i + 1} />)}</div>
+      : <p class="notice">Videos for this section are coming soon.</p>}
+  </div></section>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/ui/Breadcrumbs.astro';
+import MembershipPlans from '../../../components/platform/MembershipPlans.astro';
+import { courses } from '../../../data/courses';
+import { lessonsFor } from '../../../data/lessons';
+import { topicTitle } from '../../../utils/topics';
+
+export function getStaticPaths() {
+  return courses.map((course) => ({ params: { slug: course.slug }, props: { course } }));
+}
+const { course } = Astro.props;
+const ls = lessonsFor(course.slug);
+---
+<BaseLayout title={course.title} description={course.description}>
+  <div class="page-head"><div class="wrap">
+    <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Courses', href: '/courses' }, { label: course.title }]} />
+    <h1>{course.title}</h1>
+    <p class="lead">{course.description}</p>
+    <p><span class="badge">{topicTitle(course.topic)}</span> {course.level && <span class="badge">{course.level}</span>} <span class={`badge ${course.status === 'available' ? 'live' : ''}`}>{course.status === 'available' ? 'Lessons available' : 'Coming soon'}</span></p>
+  </div></div>
+  <section class="section"><div class="wrap prose">
+    {ls.length > 0 && (<>
+      <h2>Lessons</h2>
+      <ul>{ls.map((l) => <li><a href={`/courses/${course.slug}/lessons/${l.slug}`}>{l.title}</a>{l.minutes ? ` (${l.minutes} min)` : ''}</li>)}</ul>
+    </>)}
+    <h2>Course features</h2>
+    <ul>
+      <li>A structured learning path of {course.outline.length} modules, in order.</li>
+      <li>Practical exercises in the Biochen code workspace.</li>
+      <li>Learning progress tracking.</li>
+      <li>A completion certificate with the Professional plan (not an accredited qualification).</li>
+      {course.access && <li>{course.access}.</li>}
+    </ul>
+    <h2>Planned outline</h2>
+    <ol>{course.outline.map((o) => <li>{o}</li>)}</ol>
+    {course.status !== 'available' && <p class="notice">Lessons for this course are not published yet.</p>}
+  </div></section>
+  <MembershipPlans title="Membership" text="Choose how you want to learn this course." />
+</BaseLayout>

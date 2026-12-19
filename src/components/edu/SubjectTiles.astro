@@ -1,0 +1,16 @@
+---
+import type { Topic } from '../../data/types';
+import { topicHref } from '../../data/topics';
+import { svgIcon } from '../../data/icons';
+interface Props { topics: Topic[]; counts?: Record<string, number> }
+const { topics } = Astro.props;
+---
+<div class="tcards" role="list" aria-label="Specializations">
+  {topics.map((t) => (
+    <a class="tcard" role="listitem" href={topicHref(t)} data-accent={t.accent}>
+      <span class="tc-ico" set:html={svgIcon(t.slug, 20)} />
+      <strong class="tile-name">{t.title}</strong>
+      <span class="tc-desc">{t.intro ?? t.description}</span>
+    </a>
+  ))}
+</div>

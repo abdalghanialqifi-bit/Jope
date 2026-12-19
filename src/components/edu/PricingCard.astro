@@ -1,0 +1,24 @@
+---
+import type { Plan } from '../../data/types';
+import { site } from '../../data/site';
+import { pricingPeriod } from '../../data/plans';
+interface Props { plan: Plan }
+const { plan } = Astro.props;
+const enabled = site.checkoutEnabled && site.checkoutUrl;
+---
+<article class={`plan ${plan.highlight ? 'hl' : ''}`}>
+  <div class="plan-head">
+    <h3>{plan.name}</h3>
+    {plan.badge && <span class="plan-badge">{plan.badge}</span>}
+  </div>
+  <p class="tag">{plan.tagline}</p>
+  <div class="price"><span class="amt">{plan.price}</span>{pricingPeriod && <small>{pricingPeriod}</small>}</div>
+  {enabled
+    ? <a class="btn plan-cta" href={`${site.checkoutUrl}?plan=${plan.id}`}>{plan.cta}</a>
+    : <button class="btn plan-cta" type="button" disabled aria-disabled="true">{plan.cta}</button>}
+  <ul>
+    {plan.features.map((f) => <li class={f.included ? '' : 'no'}>{f.text}</li>)}
+  </ul>
+  {!enabled && <p class="foot">Checkout is not available yet.</p>}
+  {plan.footnote && <p class="foot">{plan.footnote}</p>}
+</article>

@@ -1,0 +1,10 @@
+---
+interface Props { title: string; text: string; steps: string[] }
+const { title, text, steps } = Astro.props;
+---
+<section class="box">
+  <span class="badge">Assignment</span>
+  <h3 style="margin-top:.6rem">{title}</h3>
+  <p>{text}</p>
+  <ol style="padding-inline-start:1.2rem;margin:0">{steps.map((s) => <li>{s}</li>)}</ol>
+</section>

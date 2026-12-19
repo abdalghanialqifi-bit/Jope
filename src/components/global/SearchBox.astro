@@ -1,0 +1,34 @@
+---
+// Search interface: reads /search-index.json (generated at build time). Used on /search.
+---
+<div class="searchbox">
+  <div class="field" style="max-width:560px">
+    <label for="q" class="sr-only">Search</label>
+    <input id="q" type="search" placeholder="Search topics, courses, lessons, articles" autocomplete="off" />
+  </div>
+  <div id="results" class="grid two" aria-live="polite" style="margin-top:24px"></div>
+  <p id="empty" class="notice" hidden style="margin-top:24px">No results.</p>
+</div>
+<script is:inline>
+  (function () {
+    var q = document.getElementById('q'), box = document.getElementById('results'), empty = document.getElementById('empty'), data = [];
+    function render(term) {
+      term = term.trim().toLowerCase();
+      var hits = term ? data.filter(function (d) { return (d.title + ' ' + d.text).toLowerCase().indexOf(term) > -1; }) : data;
+      box.innerHTML = '';
+      hits.slice(0, 40).forEach(function (d) {
+        var a = document.createElement('a'); a.className = 'card'; a.href = d.href;
+        var h = document.createElement('h3'); h.textContent = d.title;
+        var p = document.createElement('p'); p.textContent = d.text;
+        var m = document.createElement('div'); m.className = 'meta';
+        var b = document.createElement('span'); b.className = 'badge'; b.textContent = d.type; m.appendChild(b);
+        a.appendChild(h); a.appendChild(p); a.appendChild(m); box.appendChild(a);
+      });
+      empty.hidden = hits.length > 0;
+    }
+    fetch('/search-index.json').then(function (r) { return r.json(); }).then(function (j) {
+      data = j; var u = new URLSearchParams(location.search).get('q') || ''; q.value = u; render(u);
+    });
+    q.addEventListener('input', function () { render(q.value); });
+  })();
+</script>
